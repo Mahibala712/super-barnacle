@@ -12,16 +12,33 @@ button{background:#ff6f00;color:white;padding:14px 28px;border:none;border-radiu
 .mystery{background:#6a1b9a}
 .box{display:none;background:#f3e5f5;padding:18px;border-radius:15px;margin-top:15px;line-height:1.8;text-align:left}
 img{width:100%;border-radius:15px}
+a{color:#6a1b9a;font-weight:bold}
 footer{color:white;padding:15px}
 </style>
 </head>
 <body>
 <header><h1>⏰ Ippo Pogalama?</h1><p>Overall Tamil Nadu Trip Planner</p></header>
 
+<div class="card"><h2>📍 En Location</h2>
+<button onclick="getLocation()">📍 En Location Paaru</button>
+<div id="locationResult" class="box"></div></div>
+
 <div class="card"><h2>🎁 Mystery Trip</h2>
-<p>15 place-la surprise place ready... <b>Paakalaama? 👀</b></p>
 <button class="mystery" onclick="mystery()">🎁 Open Pannu</button>
 <div id="mysteryResult" class="box"></div></div>
+
+<div class="card"><h2>🌸 Beautiful Place</h2>
+<p>Tamil Nadu-la romba azhagana place paakalaama? 😍</p>
+<button onclick="beautiful()">🌸 Beautiful Place Kaatu</button>
+<div id="beautifulResult" class="box"></div></div>
+
+<div class="card"><h2>🏨 Hotels</h2>
+<p><b>📍 Entha oorla hotel?</b></p>
+<select id="hotelPlace"><option>Madurai</option><option>Ooty</option><option>Kodaikanal</option><option>Chennai</option><option>Rameswaram</option><option>Kanyakumari</option><option>Coimbatore</option><option>Trichy</option></select>
+<p><b>💰 Oru night budget?</b></p>
+<select id="hotelMoney"><option>500</option><option>1000</option><option>2000</option><option>5000</option></select>
+<button onclick="hotelPlan()">🏨 Hotel Thedu</button>
+<div id="hotelResult" class="box"></div></div>
 
 <div class="card"><h2>🚗 Un Plan-a App Choose Pannum</h2>
 <select id="time"><option>1 Hour</option><option>Half Day</option><option>Full Day</option></select>
@@ -31,10 +48,7 @@ footer{color:white;padding:15px}
 <div id="result" class="box"></div></div>
 
 <div class="card"><h2>☀️ Summer Plan</h2>
-<p>Veyil adhigam... kulir place pogalama? 🥶</p>
-<p><b>🥵 Evlo veyil?</b></p>
 <select id="heat"><option>Konjam Veyil</option><option>Semma Veyil</option><option>Thanga Mudiyala</option></select>
-<p><b>💰 Budget evlo?</b></p>
 <select id="summerMoney"><option>500</option><option>1000</option><option>2000</option><option>5000</option></select>
 <button onclick="summerPlan()">☀️ Summer Plan Podu</button>
 <div id="summerResult" class="box"></div></div>
@@ -59,19 +73,49 @@ footer{color:white;padding:15px}
 <footer>© 2026 Ippo Pogalama?</footer>
 <script>
 let places=[['Madurai','Jigarthanda','Meenakshi_Amman.jpg'],['Ooty','Homemade Chocolate','Boating_in_ooty_lake.JPG'],['Kodaikanal','Hot Corn','Kodaikanal_lake.jpg'],['Chennai Marina Beach','Sundal','Chennai_beach2.jpg'],['Rameswaram','Fish Fry','Pamban_Bridge,_Rameswaram.jpg'],['Thanjavur','Filter Coffee','Brihadeeswarar_Temple_Tanjore.jpg'],['Kanyakumari','Banana Chips','Kanyakumari_sunrise.jpg'],['Mahabalipuram','Sea Food','Shore_Temple_Mahabalipuram.jpg'],['Yercaud','Coffee','Yercaud_lake.jpg'],['Valparai','Tea','Valparai_tea_estate.jpg'],['Courtallam','Border Parotta','Courtallam_waterfalls.jpg'],['Trichy','Murukku','Rockfort_Temple_Trichy.jpg'],['Coimbatore','Annapoorna Sambar','Marudhamalai_temple.jpg'],['Vellore','Biryani','Vellore_Fort.jpg'],['Tirunelveli','Halwa','Nellaiappar_Temple.jpg']];
+let beautifulPlaces=[
+['Ooty','Malaigal, Lake, Train 🚂 Semma azhagu!','Boating_in_ooty_lake.JPG'],
+['Kodaikanal','Megam + Lake ☁️ Photo-ku best!','Kodaikanal_lake.jpg'],
+['Valparai','Tea Estate full green 🌿','Valparai_tea_estate.jpg'],
+['Kanyakumari','Sunrise + Kadal 🌅','Kanyakumari_sunrise.jpg'],
+['Courtallam','Waterfalls 💦 Kulikka super!','Courtallam_waterfalls.jpg'],
+['Mahabalipuram','Kadal pakkathula Temple 🏖️','Shore_Temple_Mahabalipuram.jpg'],
+['Yercaud','Kulir + Coffee ☕','Yercaud_lake.jpg']
+];
 function show(id,html){let r=document.getElementById(id);r.style.display='block';r.innerHTML=html;}
-function mystery(){let p=places[Math.floor(Math.random()*places.length)];show('mysteryResult','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🎉 Surprise! '+p[0]+'</h2>🍽️ '+p[1]);speakText('Surprise '+p[0]);}
-function plan(){let m=+money.value,p=places[0];if(mood.value=='Relax')p=places[1];if(mood.value=='Adventure')p=places[2];if(mood.value=='Photo')p=places[3];show('result','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🎉 '+p[0]+'</h2>⏰ '+time.value+'<br>🍽️ '+p[1]+'<br>💰 Total: ₹'+m);speakText('Go to '+p[0]);}
-function summerPlan(){
-let h=heat.value,m=+summerMoney.value,p;
-if(h=='Konjam Veyil')p=['Yercaud','Coffee + Boat Ride','Yercaud_lake.jpg'];
-if(h=='Semma Veyil')p=['Kodaikanal','Hot Corn + Ice Cream','Kodaikanal_lake.jpg'];
-if(h=='Thanga Mudiyala')p=['Ooty','Homemade Chocolate','Boating_in_ooty_lake.JPG'];
-show('summerResult','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🥶 '+p[0]+' Pogalama?</h2>☀️ Veyil: '+h+'<br>🍦 Special: '+p[1]+'<br>💰 Budget: ₹'+m+'<br>🎒 Packing: Sweater, Water Bottle, Cap, Sunscreen<br><b>Summer-la kulir place dhaan best!</b>');
-speakText('Summer plan. Go to '+p[0]);
+function mapLink(place){return '<br>🗺️ <a target="_blank" href="https://www.google.com/maps/search/'+encodeURIComponent(place+' Tamil Nadu')+'">Google Maps-la Paaru</a>';}
+
+function beautiful(){
+let p=beautifulPlaces[Math.floor(Math.random()*beautifulPlaces.length)];
+show('beautifulResult','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🌸 '+p[0]+'</h2>'+p[1]+mapLink(p[0])+'<br><br>Marubadiyum click panna vera beautiful place varum 😍');
+speakText('Beautiful place '+p[0]);
 }
-function leavePlan(){let d=+days.value,m=+leaveMoney.value;let route=['Day 1: Chennai + Mahabalipuram 🏖️','Day 2: Thanjavur + Trichy 🛕','Day 3: Madurai 🍹','Day 4: Rameswaram 🌉','Day 5: Kanyakumari + Tirunelveli 🌅','Day 6: Courtallam + Kodaikanal 💦','Day 7: Ooty + Coimbatore 🚂'];show('leaveResult','<h2>🎉 '+d+' Days Overall Tamil Nadu!</h2>'+who.value+'<br><br>'+route.slice(0,d).join('<br>')+'<br><br>💰 Total: ₹'+m);speakText('Leave plan ready');}
-function festivalPlan(){let data={'Pongal':['🌾 Pongal','Madurai / Thanjavur','Jallikattu','Sakkarai Pongal'],'Deepavali':['🪔 Deepavali','Veedu','Pattasu','Mysore Pak'],'Karthigai Deepam':['🔥 Karthigai Deepam','Thiruvannamalai','Periya Deepam','Pori Urundai'],'Madurai Chithirai':['🎊 Chithirai','Madurai','Ther Thiruvizha','Jigarthanda'],'Thaipusam':['🙏 Thaipusam','Palani','Kavadi','Panchamirtham'],'Tamil New Year':['🌅 Tamil New Year','Veedu + Temple','Kani','Manga Pachadi']};let x=data[festival.value];show('festivalResult','<h2>'+x[0]+'</h2>📍 '+x[1]+'<br>✨ '+x[2]+'<br>🍽️ '+x[3]);speakText(x[0]+' plan ready');}
+function hotelPlan(){
+let place=hotelPlace.value,m=+hotelMoney.value,type,food;
+if(m==500){type='🛏️ Budget Lodge / Dormitory';food='Pakkathula tea kadai';}
+if(m==1000){type='🏨 Normal Hotel, AC illa';food='Hotel-la tiffin kedakkum';}
+if(m==2000){type='🏨 AC Hotel, Family Room';food='Free Breakfast irukalam';}
+if(m==5000){type='⭐ Star Hotel, Swimming Pool';food='Buffet Saapadu';}
+show('hotelResult','<h2>🏨 '+place+' Hotels</h2>'+type+'<br>💰 Oru Night: ₹'+m+'<br>🍽️ '+food+'<br>✅ Check pannu: Hot Water, WiFi, Parking'+
+'<br><br>🗺️ <a target="_blank" href="https://www.google.com/maps/search/hotels+in+'+encodeURIComponent(place)+'">Maps-la Hotels Paaru</a>');
+speakText('Hotels in '+place);
+}
+function getLocation(){
+show('locationResult','📍 Location theduren... Allow kodu');
+navigator.geolocation.getCurrentPosition(function(pos){
+let lat=pos.coords.latitude,lng=pos.coords.longitude,near='Madurai';
+if(lat>12.5)near='Chennai';else if(lat>11.5&&lng<77.5)near='Coimbatore';
+else if(lat>11.5)near='Vellore';else if(lat>10.5)near='Trichy';
+else if(lat>9.5)near='Madurai';else near='Kanyakumari';
+show('locationResult','✅ Location kedachiduchu!<br>🚗 Pakkathula best: <b>'+near+'</b>'+mapLink(near));
+speakText('Nearest place '+near);
+},function(){show('locationResult','❌ Allow kodu da, GPS on pannu');});
+}
+function mystery(){let p=places[Math.floor(Math.random()*places.length)];show('mysteryResult','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🎉 '+p[0]+'</h2>🍽️ '+p[1]+mapLink(p[0]));}
+function plan(){let p=places[0];if(mood.value=='Relax')p=places[1];if(mood.value=='Adventure')p=places[2];if(mood.value=='Photo')p=places[3];show('result','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🎉 '+p[0]+'</h2>⏰ '+time.value+'<br>🍽️ '+p[1]+'<br>💰 ₹'+money.value+mapLink(p[0]));}
+function summerPlan(){let p=['Yercaud','Coffee','Yercaud_lake.jpg'];if(heat.value=='Semma Veyil')p=['Kodaikanal','Hot Corn','Kodaikanal_lake.jpg'];if(heat.value=='Thanga Mudiyala')p=['Ooty','Chocolate','Boating_in_ooty_lake.JPG'];show('summerResult','<img src="https://commons.wikimedia.org/wiki/Special:FilePath/'+p[2]+'?width=800"><h2>🥶 '+p[0]+'</h2>🍦 '+p[1]+'<br>💰 ₹'+summerMoney.value+mapLink(p[0]));}
+function leavePlan(){let d=+days.value;let route=['Day 1: Chennai + Mahabalipuram','Day 2: Thanjavur + Trichy','Day 3: Madurai','Day 4: Rameswaram','Day 5: Kanyakumari + Tirunelveli','Day 6: Courtallam + Kodaikanal','Day 7: Ooty + Coimbatore'];show('leaveResult','<h2>🎉 '+d+' Days Tamil Nadu!</h2>'+who.value+'<br><br>'+route.slice(0,d).join('<br>')+'<br><br>💰 ₹'+leaveMoney.value);}
+function festivalPlan(){let data={'Pongal':['🌾 Pongal','Madurai','Jallikattu','Sakkarai Pongal'],'Deepavali':['🪔 Deepavali','Veedu','Pattasu','Mysore Pak'],'Karthigai Deepam':['🔥 Karthigai','Thiruvannamalai','Periya Deepam','Pori Urundai'],'Madurai Chithirai':['🎊 Chithirai','Madurai','Ther','Jigarthanda'],'Thaipusam':['🙏 Thaipusam','Palani','Kavadi','Panchamirtham'],'Tamil New Year':['🌅 Tamil New Year','Temple','Kani','Manga Pachadi']};let x=data[festival.value];show('festivalResult','<h2>'+x[0]+'</h2>📍 '+x[1]+'<br>✨ '+x[2]+'<br>🍽️ '+x[3]+mapLink(x[1]));}
 function speakText(t){var v=new SpeechSynthesisUtterance(t);v.lang='en-US';speechSynthesis.speak(v);}
 </script>
 </body>

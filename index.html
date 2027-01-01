@@ -3,43 +3,83 @@
 <head>
 <title>Ippo Pogalama?</title>
 <style>
-body{font-family:Arial;margin:0;background:linear-gradient(#6a1b9a,#ff6f00);text-align:center;min-height:100vh}
+body{font-family:Arial;margin:0;background:linear-gradient(#6a1b9a,#ff6f00);text-align:center}
 header{color:white;padding:30px}
-.card{background:white;width:88%;margin:15px auto;padding:22px;border-radius:22px;box-shadow:0 5px 15px #0005}
+.card{background:white;width:88%;margin:15px auto;padding:22px;border-radius:22px}
 h2{color:#6a1b9a}
 select{width:95%;padding:14px;margin:8px 0;border-radius:12px;font-size:16px}
 button{background:#ff6f00;color:white;padding:14px 28px;border:none;border-radius:25px;font-size:17px;font-weight:bold;margin:8px}
 .mystery{background:#6a1b9a}
 .box{display:none;background:#f3e5f5;padding:18px;border-radius:15px;margin-top:15px;line-height:1.8;text-align:left}
-.box img{width:100%;border-radius:15px}
+img{width:100%;border-radius:15px}
 a{color:#6a1b9a;font-weight:bold}
 footer{color:white;padding:15px}
 </style>
 </head>
 <body>
-<header><h1>⏰ Ippo Pogalama?</h1><p>Time sollu. Kaasu sollu. Mood sollu.<br>Trip plan naanga podrom!</p></header>
+<header><h1>⏰ Ippo Pogalama?</h1><p>Overall Tamil Nadu Trip Planner</p></header>
 
 <div class="card"><h2>📍 En Location</h2>
-<p>Tamil Nadu full-a paathu, unakku pakkathula place solluren</p>
+<p>Nee enga iruka nu paathu, pakkathula place solluren</p>
 <button onclick="getLocation()">📍 En Location Paaru</button>
 <div id="locationResult" class="box"></div></div>
 
 <div class="card"><h2>🎁 Mystery Trip</h2>
-<p>15 place-la oru surprise place ready...<br><b>Paakalaama? 👀</b></p>
+<p>15 place-la surprise place ready... <b>Paakalaama? 👀</b></p>
 <button class="mystery" onclick="mystery()">🎁 Open Pannu</button>
 <div id="mysteryResult" class="box"></div></div>
 
 <div class="card"><h2>🚗 Un Plan-a App Choose Pannum</h2>
-<p><b>⏰ Evlo time iruku?</b></p>
 <select id="time"><option>1 Hour</option><option>Half Day</option><option>Full Day</option></select>
-<p><b>💰 Kaiyila evlo kaasu?</b></p>
 <select id="money"><option>100</option><option>500</option><option>1000</option><option>2000</option></select>
-<p><b>😊 Mood enna?</b></p>
 <select id="mood"><option>Saapadu</option><option>Relax</option><option>Adventure</option><option>Photo</option></select>
 <button onclick="plan()">✨ Plan Podu</button>
 <div id="result" class="box"></div></div>
 
 <div class="card"><h2>☀️ Summer Plan</h2>
-<p>Veyil adhigam... kulir place pogalama? 🥶</p>
-<p><b>🥵 Evlo veyil?</b></p>
-<select id="heat"><option>Konjam
+<select id="heat"><option>Konjam Veyil</option><option>Semma Veyil</option><option>Thanga Mudiyala</option></select>
+<select id="summerMoney"><option>500</option><option>1000</option><option>2000</option><option>5000</option></select>
+<button onclick="summerPlan()">☀️ Summer Plan Podu</button>
+<div id="summerResult" class="box"></div></div>
+
+<div class="card"><h2>🎒 Half Yearly Leave Plan</h2>
+<select id="days"><option>2</option><option>3</option><option>5</option><option>7</option></select>
+<select id="leaveMoney"><option>2000</option><option>5000</option><option>10000</option><option>20000</option></select>
+<select id="who"><option>Family</option><option>Friends</option><option>Solo</option></select>
+<button onclick="leavePlan()">🗺️ Leave Plan Podu</button>
+<div id="leaveResult" class="box"></div></div>
+
+<div class="card"><h2>🎉 Festival Plan</h2>
+<select id="festival"><option>Pongal</option><option>Deepavali</option><option>Karthigai Deepam</option><option>Madurai Chithirai</option><option>Thaipusam</option><option>Tamil New Year</option></select>
+<button onclick="festivalPlan()">🎉 Festival Plan Podu</button>
+<div id="festivalResult" class="box"></div></div>
+
+<div class="card"><h2>🗣️ Help Words</h2>
+<button onclick="speakText('Where can I get food?')">🍽️ Saapadu enga? 🔊</button>
+<button onclick="speakText('How much is this?')">💰 Idhu evlo? 🔊</button>
+<button onclick="speakText('Please help me')">🙏 Help pannunga 🔊</button></div>
+
+<footer>© 2026 Ippo Pogalama?</footer>
+<script>
+let places=[['Madurai','Jigarthanda','Meenakshi_Amman.jpg'],['Ooty','Homemade Chocolate','Boating_in_ooty_lake.JPG'],['Kodaikanal','Hot Corn','Kodaikanal_lake.jpg'],['Chennai Marina Beach','Sundal','Chennai_beach2.jpg'],['Rameswaram','Fish Fry','Pamban_Bridge,_Rameswaram.jpg'],['Thanjavur','Filter Coffee','Brihadeeswarar_Temple_Tanjore.jpg'],['Kanyakumari','Banana Chips','Kanyakumari_sunrise.jpg'],['Mahabalipuram','Sea Food','Shore_Temple_Mahabalipuram.jpg'],['Yercaud','Coffee','Yercaud_lake.jpg'],['Valparai','Tea','Valparai_tea_estate.jpg'],['Courtallam','Border Parotta','Courtallam_waterfalls.jpg'],['Trichy','Murukku','Rockfort_Temple_Trichy.jpg'],['Coimbatore','Annapoorna Sambar','Marudhamalai_temple.jpg'],['Vellore','Biryani','Vellore_Fort.jpg'],['Tirunelveli','Halwa','Nellaiappar_Temple.jpg']];
+let tn=[
+['Chennai',13.08,80.27,'Marina Beach'],['Tiruvallur',13.14,79.91,'Pulicat Lake'],
+['Kanchipuram',12.83,79.70,'Kamakshi Temple'],['Chengalpattu',12.69,79.98,'Mahabalipuram'],
+['Vellore',12.92,79.13,'Vellore Fort'],['Ranipet',12.92,79.33,'Arcot Makkan Peda'],
+['Tirupathur',12.50,78.57,'Yelagiri Hills'],['Tiruvannamalai',12.23,79.07,'Arunachaleswarar Temple'],
+['Viluppuram',11.94,79.49,'Gingee Fort'],['Kallakurichi',11.74,78.96,'Kalvarayan Hills'],
+['Cuddalore',11.75,79.77,'Pichavaram'],['Salem',11.66,78.15,'Yercaud'],
+['Dharmapuri',12.13,78.16,'Hogenakkal'],['Krishnagiri',12.52,78.21,'Krishnagiri Dam'],
+['Namakkal',11.22,78.17,'Anjaneyar Temple'],['Erode',11.34,77.72,'Bhavani Temple'],
+['Tiruppur',11.11,77.34,'Avinashi Temple'],['Coimbatore',11.02,76.96,'Marudhamalai'],
+['Nilgiris - Ooty',11.41,76.69,'Ooty Lake'],['Karur',10.96,78.08,'Pasupatheeswarar Temple'],
+['Dindigul',10.37,77.98,'Kodaikanal'],['Trichy',10.79,78.70,'Rockfort Temple'],
+['Perambalur',11.23,78.88,'Ranjankudi Fort'],['Ariyalur',11.14,79.08,'Gangaikonda Cholapuram'],
+['Thanjavur',10.79,79.14,'Brihadeeswarar Temple'],['Tiruvarur',10.77,79.63,'Thyagaraja Temple'],
+['Nagapattinam',10.77,79.84,'Velankanni'],['Mayiladuthurai',11.10,79.65,'Mayuranathar Temple'],
+['Pudukkottai',10.38,78.82,'Thirumayam Fort'],['Sivagangai',9.84,78.48,'Chettinad Palace'],
+['Madurai',9.93,78.12,'Meenakshi Temple'],['Theni',10.01,77.48,'Vaigai Dam'],
+['Virudhunagar',9.59,77.96,'Srivilliputhur Temple'],['Ramanathapuram',9.36,78.83,'Rameswaram'],
+['Tirunelveli',8.71,77.76,'Nellaiappar Temple'],['Tenkasi',8.96,77.31,'Courtallam'],
+['Thoothukudi',8.76,78.13,'Harbour'],['Kanyakumari',8.09,77.54,'Vivekananda Rock']];
+function show(id,html){let r=document.getElementById(id);r.style.display='block';r.inner

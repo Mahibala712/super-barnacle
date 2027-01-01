@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ippo Pogalama?</title>
+<style>
+body{font-family:Arial;margin:0;background:linear-gradient(#6a1b9a,#ff6f00);text-align:center;min-height:100vh}
+header{color:white;padding:30px}
+.card{background:white;width:88%;margin:15px auto;padding:22px;border-radius:22px;box-shadow:0 5px 15px #0005}
+h2{color:#6a1b9a}
+select{width:95%;padding:14px;margin:8px 0;border-radius:12px;font-size:16px}
+button{background:#ff6f00;color:white;padding:14px 28px;border:none;border-radius:25px;font-size:17px;font-weight:bold;margin:8px}
+#result{display:none;background:#f3e5f5;padding:18px;border-radius:15px;margin-top:15px;line-height:1.7}
+#result img{width:100%;border-radius:15px}
+footer{color:white;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>⏰ Ippo Pogalama?</h1><p>Time sollu. Kaasu sollu. Mood sollu.<br>Trip plan naanga podrom!</p></header>
+
+<div class="card">
+<h2>🚗 Un Plan-a App Choose Pannum</h2>
+<p><b>⏰ Evlo time iruku?</b></p>
+<select id="time"><option>1 Hour</option><option>Half Day</option><option>Full Day</option></select>
+<p><b>💰 Kaiyila evlo kaasu?</b></p>
+<select id="money"><option>100</option><option>500</option><option>1000</option><option>2000</option></select>
+<p><b>😊 Mood enna?</b></p>
+<select id="mood"><option>Saapadu</option><option>Relax</option><option>Adventure</option><option>Photo</option></select>
+<button onclick="plan()">✨ Plan Podu</button>
+<div id="result"></div>
+</div>
+
+<div class="card"><h2>🗣️ Help Words</h2>
+<button onclick="speakText('Where can I get food?')">🍽️ Saapadu enga? 🔊</button>
+<button onclick="speakText('How much is this?')">💰 Idhu evlo? 🔊</button>
+<button onclick="speakText('Please help me')">🙏 Help pannunga 🔊</button>
+</div>
+<footer>© 2026 Ippo Pogalama?</footer>
+
+<script>
+function plan(){
+let t=document.getElementById('time').value,m=+document.getElementById('money').value,mood=document.getElementById('mood').value;
+let place,food,pack,img;
+if(mood=='Saapadu'){place='Madurai';food='Jigarthanda + Kari Dosa';pack='Water Bottle, Charger';img='https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800';}
+if(mood=='Relax'){place='Ooty';food='Homemade Chocolate + Tea';pack='Sweater, Water Bottle, Charger';img='https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800';}
+if(mood=='Adventure'){place='Kodaikanal';food='Hot Corn + Tea';pack='Shoes, Jacket, Water Bottle';img='https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800';}
+if(mood=='Photo'){place='Chennai Marina Beach';food='Sundal + Ice Cream';pack='Phone, Power Bank, Sunglasses';img='https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800';}
+if(m==100){place='Pakkathula Park / Temple';food='Tea + Snacks';img='https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800';}
+let travel=Math.round(m*0.4),eat=Math.round(m*0.4),other=m-travel-eat;
+let r=document.getElementById('result');r.style.display='block';
+r.innerHTML='<img src="'+img+'"><h2>🎉 '+place+' Pogalama?</h2>⏰ <b>Time:</b> '+t+'<br>🍽️ <b>Saapadu:</b> '+food+'<br>🎒 <b>Packing:</b> '+pack+'<br><br><b>💰 Selavu Plan</b><br>🚌 Travel: ₹'+travel+'<br>🍽️ Saapadu: ₹'+eat+'<br>🛍️ Other: ₹'+other+'<br><b>Total: ₹'+m+'</b>';
+speakText('Your best trip plan is ready. Go to '+place);
+}
+function speakText(text){var v=new SpeechSynthesisUtterance(text);v.lang='en-US';speechSynthesis.speak(v);}
+</script>
+</body>
+</html>
